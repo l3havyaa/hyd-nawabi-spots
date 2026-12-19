@@ -1,77 +1,64 @@
-import { useMemo, useState } from 'react'
-import Header from './components/Header.jsx'
-import CategoryChips from './components/CategoryChips.jsx'
-import SpotCard from './components/SpotCard.jsx'
+import { useCallback, useState } from 'react'
 import { spots } from './data/spots.js'
-
-function matches(spot, query) {
-  if (!query) return true
-  const haystack = [spot.name, spot.area, spot.vibe, ...spot.tags].join(' ').toLowerCase()
-  return haystack.includes(query.toLowerCase().trim())
-}
+import useSaved from './lib/useSaved.js'
+import Home from './screens/Home.jsx'
+import Explore from './screens/Explore.jsx'
+import Saved from './screens/Saved.jsx'
+import SpotDetail from './screens/SpotDetail.jsx'
+import BottomNav from './components/BottomNav.jsx'
 
 export default function App() {
+  const saved = useSaved()
+  const [tab, setTab] = useState('home')
   const [category, setCategory] = useState('all')
   const [query, setQuery] = useState('')
-  const [surpriseId, setSurpriseId] = useState(null)
+  const [focusSearch, setFocusSearch] = useState(false)
+  const [openSpot, setOpenSpot] = useState(null)
 
-  const counts = useMemo(() => {
-    const c = { all: spots.length }
-    for (const s of spots) c[s.category] = (c[s.category] ?? 0) + 1
-    return c
-  }, [])
-
-  const visible = spots.filter(
-    (s) => (category === 'all' || s.category === category) && matches(s, query),
-  )
-
-  function surpriseMe() {
-    const pool = visible.length ? visible : spots
-    const pick = pool[Math.floor(Math.random() * pool.length)]
-    if (!visible.includes(pick)) {
-      setCategory('all')
-      setQuery('')
-    }
-    setSurpriseId(pick.id)
-    requestAnimationFrame(() => {
-      document.getElementById(`spot-${pick.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-    })
+  const goTab = (t) => {
+    setTab(t)
+    setFocusSearch(false)
+    window.scrollTo({ top: 0 })
   }
 
+  const browse = (cat) => {
+    setCategory(cat)
+    setQuery('')
+    goTab('explore')
+  }
+
+  const search = () => {
+    setCategory('all')
+    goTab('explore')
+    setFocusSearch(true)
+  }
+
+  const surprise = () => setOpenSpot(spots[Math.floor(Math.random() * spots.length)])
+  const close = useCallback(() => setOpenSpot(null), [])
+
   return (
-    <div className="page">
-      <Header count={spots.length} />
-
-      <section className="controls">
-        <div className="search-row">
-          <input
-            className="search"
-            type="search"
-            placeholder="Search biryani, lakes, Old City…"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            aria-label="Search spots"
+    <div className="app">
+      <main className="app-main">
+        {tab === 'home' && (
+          <Home onOpen={setOpenSpot} onBrowse={browse} onSearch={search} onSurprise={surprise} saved={saved} />
+        )}
+        {tab === 'explore' && (
+          <Explore
+            category={category}
+            setCategory={setCategory}
+            query={query}
+            setQuery={setQuery}
+            focusSearch={focusSearch}
+            onOpen={setOpenSpot}
+            saved={saved}
           />
-          <button type="button" className="surprise" onClick={surpriseMe}>
-            🎲 Surprise me
-          </button>
-        </div>
-        <CategoryChips active={category} onChange={setCategory} counts={counts} />
-      </section>
+        )}
+        {tab === 'saved' && <Saved onOpen={setOpenSpot} onExplore={() => goTab('explore')} saved={saved} />}
+      </main>
 
-      {visible.length ? (
-        <section className="grid">
-          {visible.map((spot) => (
-            <SpotCard key={spot.id} spot={spot} highlighted={spot.id === surpriseId} />
-          ))}
-        </section>
-      ) : (
-        <p className="empty">Arre, nothing here yet. Try another word or category.</p>
-      )}
+      <BottomNav tab={tab} onChange={goTab} savedCount={saved.saved.length} />
 
-      <footer className="footer">
-        Made with Irani chai in Hyderabad ☕ · New spots added regularly
-      </footer>
+      {openSpot && <SpotDetail spot={openSpot} onClose={close} onOpen={setOpenSpot} saved={saved} />}
     </div>
   )
 }
