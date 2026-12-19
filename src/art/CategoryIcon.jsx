@@ -55,10 +55,11 @@ const paths = {
   ),
 }
 
-export default function CategoryIcon({ id, className, strokeWidth = 1.7 }) {
+export default function CategoryIcon({ id, className, strokeWidth = 1.7, style }) {
   return (
     <svg
       className={className}
+      style={style}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"

@@ -35,6 +35,7 @@ export const spots = [
   },
   {
     id: 'durgam-cheruvu',
+    featured: true,
     name: 'Durgam Cheruvu & Cable Bridge',
     category: 'parks',
     area: 'Madhapur',
@@ -51,6 +52,7 @@ export const spots = [
   },
   {
     id: 'nimrah-cafe',
+    featured: true,
     name: 'Nimrah Cafe & Bakery',
     category: 'cafes',
     area: 'Charminar',
@@ -83,6 +85,7 @@ export const spots = [
   },
   {
     id: 'charminar',
+    featured: true,
     name: 'Charminar',
     category: 'heritage',
     area: 'Old City',
@@ -99,6 +102,7 @@ export const spots = [
   },
   {
     id: 'golconda-fort',
+    featured: true,
     name: 'Golconda Fort',
     category: 'heritage',
     area: 'Golconda',
