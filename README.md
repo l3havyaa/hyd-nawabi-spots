@@ -2,16 +2,16 @@
 
 A fun, slightly royal guide to Hyderabad's best hangouts: parks, lakes, eco parks, Irani chai cafes, biryani joints, heritage spots and things to do.
 
-Kidhar jaana, miyan? Pick a category, search for what you're in the mood for, or hit **Surprise me** and let the app decide.
+Kidhar jaana, miyan? Pick a category, search for what you're in the mood for, save your favourites, or hit **Surprise me** and let the app decide.
 
 ## Features
 
-- Spot cards with the area, the vibe and quick tags
-- Category filters: Parks & Lakes, Eco Parks, Chai & Cafes, Khaana Peena, Shahi Heritage and Masti Spots
-- Search across names, areas and tags
-- "Surprise me" random pick
-- One tap to open any spot in Google Maps
-- A plum-and-gold Nawabi look with an arch header and a jaali pattern
+- Home screen with a Hyderabad skyline in line art, category shortcuts and swipeable rows of spots
+- Explore screen with search and category filters
+- Spot pages with the vibe, what it's good for and a button to open it in Google Maps
+- Save spots with the heart, and find them again on the Saved screen
+- "Surprise me" for when you can't decide
+- White, app-style screens with gold and aubergine accents and line drawings of the Charminar, Golconda and more
 
 ## Run it locally
 
