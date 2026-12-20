@@ -6,12 +6,14 @@ Kidhar jaana, miyan? Pick a category, search for what you're in the mood for, sa
 
 ## Features
 
-- Home screen with a Hyderabad skyline in line art, category shortcuts and swipeable rows of spots
-- Explore screen with search and category filters
+- Home screen with a Hyderabad hero, a line-art skyline and category tabs that switch what's shown below
+- Mood shortcuts like Date night, Family day, Budget and Old City
+- Trails: sets of spots that go well together on one outing, shown as a numbered route
+- Swipeable rows of spot cards, "Best of Hyderabad" picks and an "Explore more" section per category
+- Explore screen with search, category and mood filters, and a grid or list view
 - Spot pages with the vibe, what it's good for and a button to open it in Google Maps
-- Save spots with the heart, and find them again on the Saved screen
+- Save spots with the heart and find them again on the Saved screen
 - "Surprise me" for when you can't decide
-- White, app-style screens with gold and aubergine accents and line drawings of the Charminar, Golconda and more
 
 ## Run it locally
 
@@ -46,7 +48,7 @@ All spots live in `src/data/spots.js`. Add a new object to the list:
 }
 ```
 
-Categories, with their colours and emojis, are in `src/data/categories.js`.
+Categories live in `src/data/categories.js`, trails in `src/data/trails.js` and mood shortcuts in `src/data/moods.js`.
 
 ## Built with
 
