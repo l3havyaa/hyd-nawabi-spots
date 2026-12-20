@@ -110,6 +110,14 @@ export const spots = [
     tags: ['Climb', 'Sunset', 'History'],
   },
   {
+    id: 'qutb-shahi-tombs',
+    name: 'Qutb Shahi Tombs',
+    category: 'heritage',
+    area: 'Ibrahim Bagh, Golconda',
+    vibe: 'Domed tombs of the Qutb Shahi kings in a garden just outside Golconda Fort. Quiet, grand and great for photos.',
+    tags: ['Royal', 'Photos', 'History'],
+  },
+  {
     id: 'laad-bazaar',
     name: 'Laad Bazaar',
     category: 'activities',
