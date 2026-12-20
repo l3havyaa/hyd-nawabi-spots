@@ -4,7 +4,7 @@ import { spots } from '../data/spots.js'
 import { mapsLink } from '../lib/maps.js'
 import SpotCover from '../components/SpotCover.jsx'
 import HeartButton from '../components/HeartButton.jsx'
-import SpotTile from '../components/SpotTile.jsx'
+import SpotCard from '../components/SpotCard.jsx'
 import Carousel from '../components/Carousel.jsx'
 
 export default function SpotDetail({ spot, onClose, onOpen, saved }) {
@@ -15,9 +15,14 @@ export default function SpotDetail({ spot, onClose, onOpen, saved }) {
   useEffect(() => {
     sheet.current?.scrollTo({ top: 0 })
     sheet.current?.focus()
-    const onKey = (e) => e.key === 'Escape' && onClose()
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    // Capture so Escape closes only this sheet, not a trail sheet underneath.
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return
+      e.stopImmediatePropagation()
+      onClose()
+    }
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
   }, [spot, onClose])
 
   return (
@@ -60,9 +65,9 @@ export default function SpotDetail({ spot, onClose, onOpen, saved }) {
 
       {more.length > 0 && (
         <div className="detail-more">
-          <Carousel title={`More ${cat.label.toLowerCase()}`}>
+          <Carousel title={`More like this`}>
             {more.map((s) => (
-              <SpotTile key={s.id} spot={s} onOpen={onOpen} saved={saved} />
+              <SpotCard key={s.id} spot={s} onOpen={onOpen} saved={saved} />
             ))}
           </Carousel>
         </div>
