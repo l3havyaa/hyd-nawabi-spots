@@ -1,16 +1,22 @@
 const tabs = [
-  {
-    id: 'home',
-    label: 'Home',
-    icon: <path d="M4 11 L12 4 L20 11 V20 H14.5 V14.5 H9.5 V20 H4 Z" />,
-  },
+  { id: 'home', label: 'Home', icon: <path d="M4 11 L12 4 L20 11 V20 H14.5 V14.5 H9.5 V20 H4 Z" /> },
   {
     id: 'explore',
     label: 'Explore',
     icon: (
       <>
         <circle cx="12" cy="12" r="8.5" />
-        <path d="M15.5 8.5 L13.5 13.5 L8.5 15.5 L10.5 10.5 Z" />
+        <path className="nav-inner" d="M15.5 8.5 L13.5 13.5 L8.5 15.5 L10.5 10.5 Z" />
+      </>
+    ),
+  },
+  {
+    id: 'trails',
+    label: 'Trails',
+    icon: (
+      <>
+        <path d="M12 21 C8 16.5 6 13.3 6 10 A6 6 0 0 1 18 10 C18 13.3 16 16.5 12 21 Z" />
+        <circle className="nav-inner" cx="12" cy="10" r="2.2" />
       </>
     ),
   },
