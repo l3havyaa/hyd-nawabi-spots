@@ -118,6 +118,14 @@ export const spots = [
     tags: ['Royal', 'Photos', 'History'],
   },
   {
+    id: 'salar-jung-museum',
+    name: 'Salar Jung Museum',
+    category: 'heritage',
+    area: 'Darulshifa, on the Musi',
+    vibe: 'One family\'s collection turned into a museum, from the Veiled Rebecca to the musical clock that chimes on the hour.',
+    tags: ['Museum', 'Rainy day', 'Family'],
+  },
+  {
     id: 'laad-bazaar',
     name: 'Laad Bazaar',
     category: 'activities',
