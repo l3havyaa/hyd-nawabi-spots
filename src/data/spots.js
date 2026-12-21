@@ -126,6 +126,14 @@ export const spots = [
     tags: ['Museum', 'Rainy day', 'Family'],
   },
   {
+    id: 'mecca-masjid',
+    name: 'Mecca Masjid',
+    category: 'heritage',
+    area: 'Charminar',
+    vibe: 'One of India\'s largest mosques, a short walk from Charminar, with a vast courtyard full of pigeons.',
+    tags: ['Old City', 'Architecture', 'History'],
+  },
+  {
     id: 'laad-bazaar',
     name: 'Laad Bazaar',
     category: 'activities',
