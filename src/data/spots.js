@@ -43,6 +43,14 @@ export const spots = [
     tags: ['Night lights', 'Photos', 'Date-worthy'],
   },
   {
+    id: 'sanjeevaiah-park',
+    name: 'Sanjeevaiah Park',
+    category: 'parks',
+    area: 'Hussain Sagar',
+    vibe: 'A big green lakeside park under the giant national flag, good for long walks and picnics.',
+    tags: ['Picnic', 'Stroll', 'Family'],
+  },
+  {
     id: 'necklace-road',
     name: 'Necklace Road',
     category: 'parks',
