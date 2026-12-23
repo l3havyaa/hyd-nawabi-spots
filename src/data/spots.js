@@ -76,6 +76,14 @@ export const spots = [
     tags: ['Irani chai', 'Bun maska', 'Iconic'],
   },
   {
+    id: 'cafe-bahar',
+    name: 'Cafe Bahar',
+    category: 'cafes',
+    area: 'Basheerbagh',
+    vibe: 'A busy old Irani cafe loved for its chai, Osmania biscuits and late-evening biryani.',
+    tags: ['Irani chai', 'Biryani', 'Budget'],
+  },
+  {
     id: 'paradise-secunderabad',
     name: 'Paradise',
     category: 'food',
