@@ -150,6 +150,14 @@ export const spots = [
     tags: ['Old City', 'Architecture', 'History'],
   },
   {
+    id: 'birla-mandir',
+    name: 'Birla Mandir',
+    category: 'heritage',
+    area: 'Naubat Pahad, Khairatabad',
+    vibe: 'A white marble temple on a hilltop with sweeping views over Hussain Sagar, best at dusk.',
+    tags: ['Views', 'Sunset', 'Architecture'],
+  },
+  {
     id: 'laad-bazaar',
     name: 'Laad Bazaar',
     category: 'activities',
