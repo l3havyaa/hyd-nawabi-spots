@@ -92,6 +92,14 @@ export const spots = [
     tags: ['Biryani', 'Iconic', 'Groups'],
   },
   {
+    id: 'pista-house',
+    name: 'Pista House',
+    category: 'food',
+    area: 'Charminar',
+    vibe: 'The haleem name everyone queues for in Ramzan, with biryani and kebabs the rest of the year.',
+    tags: ['Haleem', 'Old City', 'Iconic'],
+  },
+  {
     id: 'shah-ghouse-tolichowki',
     name: 'Shah Ghouse',
     category: 'food',
