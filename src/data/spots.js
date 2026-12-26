@@ -182,6 +182,14 @@ export const spots = [
     tags: ['Crafts', 'Shopping', 'Family'],
   },
   {
+    id: 'nehru-zoological-park',
+    name: 'Nehru Zoological Park',
+    category: 'activities',
+    area: 'Bahadurpura',
+    vibe: 'A huge old zoo with a lion safari, a toy train and plenty of shady paths for a slow morning.',
+    tags: ['Kids', 'Family', 'Half day'],
+  },
+  {
     id: 'snow-world',
     name: 'Snow World',
     category: 'activities',
